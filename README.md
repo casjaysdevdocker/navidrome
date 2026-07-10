@@ -19,8 +19,8 @@ dockermgr update navidrome
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/navidrome/navidrome/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/navidrome/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/navidrome/navidrome/latest/rootfs"
+mkdir -p "/srv/$USER/docker/navidrome/rootfs"
 git clone "https://github.com/dockermgr/navidrome" "$HOME/.local/share/CasjaysDev/dockermgr/navidrome"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/navidrome/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=navidrome
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/navidrome/navidrome/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/navidrome/navidrome/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/navidrome/navidrome/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/navidrome/navidrome/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
